@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CampusFest event information and an educational scalability versus elasticity demonstration.">
+  <title>CampusFest | Cloud Capacity Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">CF</span> CampusFest <span class="year">2026</span></a>
+    <nav><a href="#events">Events</a><a href="#concepts">Cloud concepts</a><a href="#lab">Live simulation</a></nav>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">THE ANNUAL CAMPUS CELEBRATION</p>
+        <h1>One campus.<br><span>Infinite energy.</span></h1>
+        <p class="lead">Discover performances, workshops and competitions at CampusFest. Explore how cloud capacity can keep a busy event website ready for changing demand.</p>
+        <a class="primary-btn" href="#events">Explore the events <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-label="Abstract festival lights illustration">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="poster"><span>CF / 26</span><strong>MAKE<br>IT<br>LOUD.</strong><small>LEARN · CREATE · CELEBRATE</small></div>
+        <div class="float-tag">NOV 2026 <b>✦</b> CAMPUS</div>
+      </div>
+    </section>
+    <section class="stats">
+      <div><strong>3</strong><span>festival days</span></div><div><strong>18+</strong><span>events & workshops</span></div><div><strong>1</strong><span>campus community</span></div>
+    </section>
+    <section class="section" id="events">
+      <div class="section-heading"><p class="eyebrow">WHAT'S HAPPENING</p><h2>Find your next <em>favourite</em>.</h2><p>A sample read-only event listing for the CampusFest scenario.</p></div>
+      <div class="event-grid">
+        <article class="event-card"><div class="event-icon pink">♫</div><p class="card-meta">DAY 01 · MAIN STAGE</p><h3>Battle of Bands</h3><p>Live music, student bands and an evening finale.</p><span>Performance</span></article>
+        <article class="event-card"><div class="event-icon blue">⌘</div><p class="card-meta">DAY 02 · INNOVATION LAB</p><h3>Build-a-thon</h3><p>A collaborative challenge for makers and problem-solvers.</p><span>Technology</span></article>
+        <article class="event-card"><div class="event-icon gold">✦</div><p class="card-meta">DAY 03 · OPEN ARENA</p><h3>Street & Stage</h3><p>Dance, art, food stalls and campus performances.</p><span>Culture</span></article>
+      </div>
+    </section>
+    <section class="concepts section" id="concepts">
+      <div class="section-heading"><p class="eyebrow">THE CLOUD IDEA</p><h2>Grow with demand.<br><em>Respond to demand.</em></h2></div>
+      <div class="concept-grid">
+        <article><div class="concept-number">01</div><h3>Scalability</h3><p>The ability to increase or decrease system capacity as workload requirements change. Capacity changes may be planned, such as adding instances ahead of expected growth.</p><div class="concept-chip">Planned capacity growth</div></article>
+        <article><div class="concept-number">02</div><h3>Elasticity</h3><p>The ability to automatically add resources when demand rises and release them when demand falls, helping match capacity to short-term workload changes.</p><div class="concept-chip">Automatic adjustment</div></article>
+      </div>
+    </section>
+    <section class="lab section" id="lab">
+      <div class="section-heading"><p class="eyebrow">INTERACTIVE CLOUD CAPACITY LAB</p><h2>What happens when <em>everyone arrives?</em></h2><p>Run the illustrative traffic scenario and compare the two capacity strategies.</p></div>
+      <div class="lab-panel">
+        <div class="lab-controls">
+          <div><label for="traffic">Simulated visitor demand</label><output id="trafficValue">5,000 visitors/min</output></div>
+          <input id="traffic" type="range" min="100" max="10000" step="100" value="5000">
+          <div class="range-labels"><span>Quiet day</span><span>Registration peak</span></div>
+          <button id="play" class="primary-btn">▶ Play traffic cycle</button>
+          <button id="reset" class="secondary-btn">Reset simulation</button>
+          <p class="disclaimer">Educational simulation only. The values are illustrative and are not measured Azure metrics or a load test.</p>
+        </div>
+        <div class="chart-wrap">
+          <div class="chart-legend"><span><i class="demand"></i>Demand</span><span><i class="scale"></i>Planned scalable capacity</span><span><i class="elastic"></i>Elastic capacity</span></div>
+          <svg id="chart" viewBox="0 0 760 340" role="img" aria-label="Illustrative line chart comparing demand, planned scalable capacity and elastic capacity over time">
+            <g class="gridlines"></g><g class="axis-labels"></g>
+            <path id="demandPath" class="line demand-line"></path>
+            <path id="scalePath" class="line scale-line"></path>
+            <path id="elasticPath" class="line elastic-line"></path>
+            <circle id="demandDot" r="6" class="dot demand-dot"></circle>
+            <circle id="elasticDot" r="6" class="dot elastic-dot"></circle>
+          </svg>
+          <div class="chart-note">Illustrative capacity units are normalized for comparison, not Azure resource units.</div>
+        </div>
+      </div>
+    </section>
+    <section class="takeaway">
+      <p class="eyebrow">THE TAKEAWAY</p><h2>Scalability prepares for growth.<br><em>Elasticity adapts to variation.</em></h2>
+      <p>Real cloud architectures can use both: a planned baseline with automated adjustments for changing workloads.</p>
+    </section>
+  </main>
+  <footer><span>CampusFest Cloud Capacity Lab</span><span>Static website demonstration · Azure Blob Storage</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
