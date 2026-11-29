@@ -13,7 +13,7 @@ const playButton = document.getElementById("play");
 const resetButton = document.getElementById("reset");
 const W = 760, H = 340, left = 54, right = 20, topMargin = 22, bottom = 48;
 const x = i => left + (W - left - right) * i / 11;
-const y = v => top + (H - top - bottom) * (1 - v / 100);
+const y = v => topMargin + (H - topMargin - bottom) * (1 - v / 100);
 const create = (tag, attrs, parent) => { const e = document.createElementNS(svgNS, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); parent.appendChild(e); return e; };
 for (let v = 0; v <= 100; v += 20) { create("line", { x1: left, y1: y(v), x2: W - right, y2: y(v), class: "gridline" }, grid); const t = create("text", { x: left - 12, y: y(v) + 4, "text-anchor": "end", class: "axis-text" }, labels); t.textContent = v; }
 ["Start", "Growth", "Promo", "Peak", "End"].forEach((s, i) => { const t = create("text", { x: left + (W - left - right) * i / 4, y: H - 16, "text-anchor": "middle", class: "axis-text" }, labels); t.textContent = s; });
